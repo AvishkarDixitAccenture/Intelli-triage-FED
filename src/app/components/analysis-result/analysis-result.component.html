@@ -1,0 +1,111 @@
+<div *ngIf="!analysis && !isLoading" class="empty-state">
+  <mat-icon class="empty-icon">inbox</mat-icon>
+  <h3>No Incident Analyzed Yet</h3>
+  <p>Submit an incident to see analysis results here</p>
+</div>
+
+<div *ngIf="analysis" class="results-container" @fadeIn>
+  <!-- Title Card -->
+  <mat-card class="result-card">
+    <mat-card-header>
+      <mat-card-title>Incident Title</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p class="summary-text">{{ analysis.title }}</p>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Summary Card -->
+  <mat-card class="result-card">
+    <mat-card-header>
+      <mat-card-title>Incident Summary</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p class="summary-text">{{ analysis.summary }}</p>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Routing Information Card -->
+  <mat-card class="result-card">
+    <mat-card-header>
+      <mat-card-title>Routing Information</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="routing-info">
+        <div class="routing-item">
+          <span class="label">Assigned Team:</span>
+          <span class="value">{{ analysis.assignedTeam }}</span>
+        </div>
+        <div class="routing-item">
+          <span class="label">Area Path:</span>
+          <span class="value">{{ analysis.areaPath }}</span>
+        </div>
+        <div class="routing-item">
+          <span class="label">Current Iteration:</span>
+          <span class="value">{{ analysis.iteration }}</span>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="compact-info-grid">
+    <!-- Severity Card -->
+    <mat-card class="result-card">
+      <mat-card-header>
+        <mat-card-title>Severity</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="severity-badge" [ngClass]="severityClass">
+          {{ analysis.severity }}
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Affected Components Card -->
+    <mat-card class="result-card" *ngIf="analysis.affectedComponents?.length">
+      <mat-card-header>
+        <mat-card-title>Affected Components</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="components-chips">
+          <mat-chip
+            *ngFor="let component of analysis.affectedComponents"
+            class="component-chip">
+            {{ component }}
+          </mat-chip>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Investigation Checklist Card -->
+  <mat-card class="result-card">
+    <mat-card-header>
+      <mat-card-title>Investigation Checklist</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="checklist-list">
+        <div *ngFor="let item of analysis.investigationChecklist" class="evidence-item">
+          <mat-icon>info</mat-icon>
+          <div class="evidence-text">{{ item }}</div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Create Bug Button -->
+  <mat-card class="action-card">
+    <mat-card-content>
+      <button
+        mat-raised-button
+        color="primary"
+        (click)="onCreateBug()"
+        [disabled]="isLoading"
+        class="btn btn-primary btn-lg btn-block btn-icon create-bug-button">
+        <mat-icon *ngIf="!isLoading">bug_report</mat-icon>
+        <mat-icon *ngIf="isLoading" class="spinner">hourglass_empty</mat-icon>
+        {{ isLoading ? 'Creating Bug...' : 'Create Azure DevOps Bug' }}
+      </button>
+    </mat-card-content>
+  </mat-card>
+</div>

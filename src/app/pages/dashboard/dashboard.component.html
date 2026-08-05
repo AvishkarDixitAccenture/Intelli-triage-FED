@@ -1,0 +1,40 @@
+<app-header></app-header>
+
+<main class="main-content">
+  <div class="content-wrapper">
+    <!-- Form and Result Section -->
+    <div *ngIf="currentState === 'form' || currentState === 'result' || currentState === 'creating-bug'" class="two-column-layout" @fadeIn>
+      <div class="left-column">
+        <app-incident-form
+          [isLoading]="currentState === 'creating-bug'"
+          (analyze)="onAnalyzeIncident($event)">
+        </app-incident-form>
+      </div>
+
+      <div class="right-column">
+        <app-analysis-result
+          [analysis]="analysis"
+          [isLoading]="currentState === 'creating-bug'"
+          (createBug)="onCreateBug()">
+        </app-analysis-result>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="currentState === 'loading'" class="loading-section" @fadeIn>
+      <app-loading-panel
+        [complete]="loadingComplete"
+        (completed)="onLoadingAnimationDone()"
+      ></app-loading-panel>
+    </div>
+
+    <!-- Success State -->
+    <div *ngIf="currentState === 'success'" class="success-section" @fadeIn>
+      <app-success-dialog
+        [analysis]="analysis"
+        [bugResponse]="bugResponse"
+        (analyzeAnother)="onAnalyzeAnother()">
+      </app-success-dialog>
+    </div>
+  </div>
+</main>

@@ -1,0 +1,14 @@
+<div class="loading-container" @fadeInUp>
+  <p class="status-text" aria-live="polite">
+    analyzing the incident
+    <span class="loading-dots" aria-hidden="true">
+      <span>.</span>
+      <span>.</span>
+      <span>.</span>
+    </span>
+  </p>
+
+  <div class="signal-bars" aria-hidden="true">
+    <span *ngFor="let bar of signalBars"></span>
+  </div>
+</div>

@@ -1,0 +1,58 @@
+<div *ngIf="bugResponse" class="success-container" @popIn>
+  <mat-card class="success-card">
+    <mat-card-content>
+      <div class="success-icon">
+        <mat-icon>check_circle</mat-icon>
+      </div>
+
+      <h2 class="success-title">Bug Created Successfully</h2>
+
+      <div class="bug-details">
+        <mat-list>
+          <mat-list-item class="detail-item">
+            <span matListItemTitle class="detail-label">Bug ID</span>
+            <span matListItemMeta class="detail-value">{{ bugResponse.bugId }}</span>
+          </mat-list-item>
+
+          <mat-list-item class="detail-item">
+            <span matListItemTitle class="detail-label">Assigned Team</span>
+            <span matListItemMeta class="detail-value">{{ bugResponse.assignedTeam }}</span>
+          </mat-list-item>
+
+          <mat-list-item class="detail-item">
+            <span matListItemTitle class="detail-label">Iteration</span>
+            <span matListItemMeta class="detail-value">{{ bugResponse.iteration }}</span>
+          </mat-list-item>
+
+          <mat-list-item class="detail-item">
+            <span matListItemTitle class="detail-label">Area Path</span>
+            <span matListItemMeta class="detail-value">{{ bugResponse.areaPath }}</span>
+          </mat-list-item>
+
+          <mat-list-item class="detail-item">
+            <span matListItemTitle class="detail-label">Repository</span>
+            <span matListItemMeta class="detail-value">Industrial</span>
+          </mat-list-item>
+        </mat-list>
+      </div>
+
+      <div class="action-buttons">
+        <button
+          mat-raised-button
+          color="primary"
+          (click)="onDownloadCsv()"
+          class="btn btn-primary btn-lg btn-icon primary-button">
+          <mat-icon>download</mat-icon>
+          Download CSV
+        </button>
+        <button
+          mat-stroked-button
+          (click)="onAnalyzeAnother()"
+          class="btn btn-secondary btn-lg btn-icon secondary-button">
+          <mat-icon>add</mat-icon>
+          Analyze Another Incident
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,0 +1,80 @@
+.app-header {
+  background: linear-gradient(135deg, #2563EB 0%, #1e40af 100%);
+  color: white;
+  padding: 24px 0;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+  .header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+
+      .logo-icon {
+        width: 56px;
+        height: 56px;
+        object-fit: contain;
+        color: white;
+      }
+
+      .title-section {
+        .title {
+          margin: 0;
+          font-size: 24px;
+          font-weight: 600;
+          letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+          margin: 4px 0 0 0;
+          font-size: 14px;
+          opacity: 0.9;
+          letter-spacing: 0.3px;
+        }
+      }
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .app-header {
+    padding: 16px 0;
+
+    .header-container {
+      padding: 0 16px;
+      flex-direction: column;
+      gap: 12px;
+
+      .logo-section {
+        .logo-icon {
+          width: 44px;
+          height: 44px;
+        }
+
+        .title-section {
+          .title {
+            font-size: 20px;
+          }
+
+          .subtitle {
+            font-size: 12px;
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,129 @@
+:host {
+  display: block;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #F8FAFC;
+  color: #111827;
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+router-outlet ~ * {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Material Overrides */
+::ng-deep {
+  .mat-mdc-card {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+  }
+
+  .mat-mdc-button,
+  .mat-mdc-raised-button,
+  .mat-mdc-stroked-button {
+    border-radius: 8px;
+    text-transform: none;
+    font-weight: 500;
+  }
+
+  .mat-mdc-raised-button[color="primary"] {
+    background-color: #2563EB;
+    color: white;
+
+    &:hover {
+      background-color: #1d4ed8;
+    }
+  }
+
+  .mat-mdc-form-field {
+    width: 100%;
+
+    .mat-mdc-text-field {
+      width: 100%;
+    }
+  }
+
+  .mat-mdc-form-field-label {
+    color: #6B7280;
+  }
+
+  .mdc-text-field--filled {
+    background-color: #FFFFFF;
+
+    .mdc-text-field__input {
+      color: #111827;
+    }
+  }
+
+  .mdc-notched-outline__leading,
+  .mdc-notched-outline__notch,
+  .mdc-notched-outline__trailing {
+    border-color: #E5E7EB !important;
+  }
+
+  .mat-mdc-chip {
+    border-radius: 8px;
+  }
+
+  .mat-mdc-list-item {
+    border-bottom: 1px solid #F3F4F6;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #F3F4F6;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #D1D5DB;
+    border-radius: 4px;
+
+    &:hover {
+      background: #9CA3AF;
+    }
+  }
+}
+
+/* Responsive Utilities */
+@media (max-width: 768px) {
+  html, body {
+    font-size: 14px;
+  }
+
+  app-root {
+    height: 100%;
+  }
+}

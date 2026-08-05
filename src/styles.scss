@@ -1,1 +1,146 @@
 /* You can add global styles to this file, and also import other style files */
+
+@use '@angular/material' as mat;
+
+// Emit theme-dependent styles for common Material components.
+// Include the common styles for Angular Material.
+@include mat.core();
+
+// ============================================================================
+// Global Styles
+// ============================================================================
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: #f8fafc;
+  color: #111827;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+a {
+  color: #2563eb;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// ============================================================================
+// Scrollbar Styling
+// ============================================================================
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f3f4f6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 4px;
+
+  &:hover {
+    background: #9ca3af;
+  }
+}
+
+// ============================================================================
+// Unified Button System
+// ============================================================================
+
+:root {
+  --btn-height: 42px;
+  --btn-height-lg: 46px;
+  --btn-radius: 10px;
+  --btn-font-size: 14px;
+  --btn-font-weight: 600;
+  --btn-padding-x: 18px;
+  --btn-shadow: 0 6px 16px rgba(37, 99, 235, 0.2);
+  --btn-shadow-hover: 0 10px 22px rgba(37, 99, 235, 0.25);
+
+  --btn-primary-bg: #2563eb;
+  --btn-primary-bg-hover: #1d4ed8;
+  --btn-primary-text: #ffffff;
+
+  --btn-secondary-bg: #ffffff;
+  --btn-secondary-text: #1f2937;
+  --btn-secondary-border: #cbd5e1;
+  --btn-secondary-bg-hover: #f8fafc;
+}
+
+button.btn.mat-mdc-button-base {
+  min-height: var(--btn-height);
+  border-radius: var(--btn-radius);
+  font-size: var(--btn-font-size);
+  font-weight: var(--btn-font-weight);
+  letter-spacing: 0.01em;
+  padding-inline: var(--btn-padding-x);
+  transition: transform 160ms ease, box-shadow 220ms ease, background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+
+  &:not(:disabled):hover {
+    transform: translateY(-1px);
+  }
+
+  &:not(:disabled):active {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+button.btn.btn-lg.mat-mdc-button-base {
+  min-height: var(--btn-height-lg);
+}
+
+button.btn.btn-block.mat-mdc-button-base {
+  width: 100%;
+}
+
+button.btn.btn-icon.mat-mdc-button-base {
+  .mat-icon {
+    margin-right: 8px;
+  }
+}
+
+button.btn.btn-primary.mat-mdc-raised-button {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  box-shadow: var(--btn-shadow);
+
+  &:not(:disabled):hover {
+    background-color: var(--btn-primary-bg-hover);
+    box-shadow: var(--btn-shadow-hover);
+  }
+}
+
+button.btn.btn-secondary.mat-mdc-outlined-button {
+  border-color: var(--btn-secondary-border);
+  color: var(--btn-secondary-text);
+  background-color: var(--btn-secondary-bg);
+
+  &:not(:disabled):hover {
+    background-color: var(--btn-secondary-bg-hover);
+    border-color: #94a3b8;
+  }
+}
