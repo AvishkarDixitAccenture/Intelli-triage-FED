@@ -43,7 +43,7 @@ jobs:
 
           app_location: "/"
           api_location: ""
-          output_location: "dist/Triage-FED/browser"
+          app_artifact_location: "dist/Triage-FED/browser"
 
           skip_app_build: true
 
